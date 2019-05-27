@@ -1,25 +1,26 @@
-##Introduction
+# Introduction
+
 Clearly Defined is a collection metadata of licences, copyrights and the source codes. Clearly Defined clarifies data on open source components, and mostly focus over the open source licence, source location and attribution parties. This helps in providing more information about what their obligations are and feel more confident in meeting them.
 
 The project aim is to connect the Clearly Defined REST API and query through the metadata provided by Clearly Defined. This will help in importing the data and reducing the manual clearing task for users. Moreover, the FOSSology can lead to contribute to clearly defined by providing new license metadata and helping the community.
 
-###Why this project is important?
+### Why this project is important?
 The main purpose of this integration is to fetch more information already curated by various users and give the FOSSology user a confidence of how the project is licensed to properly comply with the terms of this license. This project will also help the community by allowing FOSSology users to contribute back to Clearly Defined with their efforts easily.
 Sequence diagram
 
-##Milestones and the implementations
+## Milestones and the implementations
 Prototype
 Coding
 Testing
 Integration
 Improving
 
-##In detail
+## In detail
 When the user uploads the license file to the FOSSology it sends the upload file id to the Spasht Agent. The agent then requests the Clearly Defined REST API to get the metadata for the file. Once the metadata data is found the agent is acknowledged by the metadata, this metadata is queried and filtered by the agent and the sent back to FOSSology. FOSSology then stores this data into the database.
 
-##PROPOSAL TIMELINE:
+## PROPOSAL TIMELINE:
 
-###Pre-GSoC Period:
+### Pre-GSoC Period:
 Completed the study over the Clearly Defined.
 Checked the working of FOSSology.
 May 6 - May 14:
