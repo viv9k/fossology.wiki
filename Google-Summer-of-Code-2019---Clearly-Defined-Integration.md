@@ -23,7 +23,7 @@ When the user uploads the license file to the FOSSology it sends the upload file
 ### Pre-GSoC Period:
 * Completed the study over the Clearly Defined.
 * Checked the working of FOSSology.
-* May 6 - May 14: 
+#### May 6 - May 14: 
 * * Refine the current architecture, if needed.
 * May 15 - May 27: 
 * * Get ready with all the resources, after studying in detail about them.
