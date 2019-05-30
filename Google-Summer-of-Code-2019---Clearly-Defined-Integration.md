@@ -29,8 +29,8 @@ When the user uploads the license file to the FOSSology it sends the upload file
 * Get ready with all the resources, after studying in detail about them.
 * Code to build a prototype agent to check the working of REST API.
 #### June 7 - June 26: 
-*Integration of the prototype agent to fetch the desired output.
-*Test the prototype.
+* Integration of the prototype agent to fetch the desired output.
+* Test the prototype.
 
 #### June 27 - July 10: 
 * Improving the Agent.
