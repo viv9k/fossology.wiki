@@ -24,22 +24,22 @@ When the user uploads the license file to the FOSSology it sends the upload file
 * Completed the study over the Clearly Defined.
 * Checked the working of FOSSology.
 #### May 6 - May 14: 
-* * Refine the current architecture, if needed.
-* May 15 - May 27: 
-* * Get ready with all the resources, after studying in detail about them.
-* * Code to build a prototype agent to check the working of REST API.
-* June 7 - June 26: 
-* * Integration of the prototype agent to fetch the desired output.
-* * Test the prototype.
+* Refine the current architecture, if needed.
+#### May 15 - May 27: 
+* Get ready with all the resources, after studying in detail about them.
+* Code to build a prototype agent to check the working of REST API.
+#### June 7 - June 26: 
+*Integration of the prototype agent to fetch the desired output.
+*Test the prototype.
 
-* June 27 - July 10: 
-* * Improving the Agent.
-* July 11 - July 21: 
-* * Code evaluation.
-* * Documentation.
-* July 21 - August 1:
-* * Final Submission.
-* August 2 - August 19:
-* * Buffer Time.
+#### June 27 - July 10: 
+* Improving the Agent.
+#### July 11 - July 21: 
+* Code evaluation.
+* Documentation.
+#### July 21 - August 1:
+* Final Submission.
+#### August 2 - August 19:
+* Buffer Time.
 
 It will be a good learning experience during the project and I will give my best to submit the project before the buffer time and complete all the modules as required but since this project needs to be tested repeatedly with different approaches and any bug or errors found needs to be solved under the given time period, I will work hard to keep the project against the clock.
