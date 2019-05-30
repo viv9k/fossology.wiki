@@ -32,14 +32,14 @@ When the user uploads the license file to the FOSSology it sends the upload file
 * * Integration of the prototype agent to fetch the desired output.
 * * Test the prototype.
 
-1. 1. * June 27 - July 10: 
-1. 1. * * Improving the Agent.
-1. 1. * July 11 - July 21: 
-1. 1. * * Code evaluation.
-1. 1. * * Documentation.
-1. 1. * July 21 - August 1:
-1. 1. * * Final Submission.
-1. 1. * August 2 - August 19:
-1. 1. * * Buffer Time.
+* June 27 - July 10: 
+* * Improving the Agent.
+* July 11 - July 21: 
+* * Code evaluation.
+* * Documentation.
+* July 21 - August 1:
+* * Final Submission.
+* August 2 - August 19:
+* * Buffer Time.
 
 It will be a good learning experience during the project and I will give my best to submit the project before the buffer time and complete all the modules as required but since this project needs to be tested repeatedly with different approaches and any bug or errors found needs to be solved under the given time period, I will work hard to keep the project against the clock.
