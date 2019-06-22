@@ -31,7 +31,6 @@ When the user uploads the license file to the FOSSology it sends the upload file
 #### June 7 - June 26: 
 * Integration of the prototype agent to fetch the desired output.
 * Test the prototype.
-
 #### June 27 - July 10: 
 * Improving the Agent.
 #### July 11 - July 21: 
@@ -46,6 +45,22 @@ It will be a good learning experience during the project and I will give my best
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------
 
-## ONGOING TIMELINE:
+## GSoC'19 ON-GOING TIMELINE:
 
-### Study Of ClearlyDefined API:
+#### May 6 - May 18:
+* Community Bonding.
+* Understanding the Fossology Code.
+* Started working on issue #1347 - Resize upload to reuse window.
+#### May 19 - May 27:
+* Solved an issue #1347 - UI Improvement.
+#### May 28 - June 10:
+* Setting up Development Environment.
+#### June 11 - June 18:
+* Getting started with Coding.
+* Registered Spasht Agent into micro menu.
+#### June 19 - June 22:
+* Integration with ClearlyDefined API.
+* Fetching Definitions from API.
+* Updated Spasht Page to display the Definitions found.
+#### June 23 - June 24:
+* Storing the Definitions into Fossology Database.
