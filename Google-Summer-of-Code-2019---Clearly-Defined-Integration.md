@@ -53,6 +53,7 @@ It will be a good learning experience during the project and I will give my best
 * Started working on issue #1347 - Resize upload to reuse window.
 #### May 19 - May 27:
 * Solved an issue #1347 - UI Improvement.
+* Closed issue @ #1357.
 #### May 28 - June 10:
 * Setting up Development Environment.
 #### June 11 - June 18:
