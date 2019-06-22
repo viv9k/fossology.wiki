@@ -2,10 +2,10 @@
 
 Clearly Defined is a collection metadata of licences, copyrights and the source codes. Clearly Defined clarifies data on open source components, and mostly focus over the open source licence, source location and attribution parties. This helps in providing more information about what their obligations are and feel more confident in meeting them.
 
-The project aim is to connect the Clearly Defined REST API and query through the metadata provided by Clearly Defined. This will help in importing the data and reducing the manual clearing task for users. Moreover, the FOSSology can lead to contribute to clearly defined by providing new license metadata and helping the community.
+The project aim is to connect the Clearly Defined REST API and query through the metadata provided by Clearly Defined. This will help in importing the data and reducing the manual clearing task for users. Moreover, the FOSSology can lead to contributing to clearly defined by providing new license metadata and helping the community.
 
 ### Why this project is important?
-The main purpose of this integration is to fetch more information already curated by various users and give the FOSSology user a confidence of how the project is licensed to properly comply with the terms of this license. This project will also help the community by allowing FOSSology users to contribute back to Clearly Defined with their efforts easily.
+The main purpose of this integration is to fetch more information already curated by various users and give the FOSSology user confidence of how the project is licensed to properly comply with the terms of this license. This project will also help the community by allowing FOSSology users to contribute back to Clearly Defined with their efforts easily.
 Sequence diagram
 
 ## Milestones and the implementations
@@ -43,3 +43,4 @@ When the user uploads the license file to the FOSSology it sends the upload file
 * Buffer Time.
 
 It will be a good learning experience during the project and I will give my best to submit the project before the buffer time and complete all the modules as required but since this project needs to be tested repeatedly with different approaches and any bug or errors found needs to be solved under the given time period, I will work hard to keep the project against the clock.
+----------------------------------------------------------------------------------------------------------------------------------------------------
