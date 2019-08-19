@@ -8,5 +8,6 @@ Fossology is added with different to perform these operations, like NOMOS, NINKA
 
 **ClearlyDefined:** Clearly Defined is a collection metadata of licences, copyrights and the source codes. Clearly Defined clarifies data on open source components, and mostly focus over the open-source licence, source location and attribution parties. This helps in providing more information about what their obligations are and feel more confident in meeting them.
 ***
-The project focuses on the development of an Agent (Spasht) using several steps. The working and development of Agent Spasht are divided into five major steps.
+The project focuses on the development of an Agent (Spasht) using several steps. The working and development of Agent Spasht are divided into four major steps.
 
+![major steps](https://drive.google.com/file/d/1ifNHrMVgEreinHhSakSfaCkQF5ulKjoD/view?usp=sharing)
