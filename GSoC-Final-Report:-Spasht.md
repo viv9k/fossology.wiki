@@ -11,3 +11,12 @@ Fossology is added with different to perform these operations, like NOMOS, NINKA
 The project focuses on the development of an Agent (Spasht) using several steps. The working and development of Agent Spasht are divided into four major steps.
 
 ![major steps](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/s1.png)
+***
+#### Basic Details:
+* [Wiki](https://github.com/vivekaindia/fossology/wiki/Google-Summer-of-Code-2019---Clearly-Defined-Integration)
+
+#### According to the above steps, the workflow is categorised into four-step as:
+* Selection of required revision in clearly defined.
+* Creation of Agent Spasht.
+* Database For Agent Spasht.
+* Displaying the Copyright and License information.
