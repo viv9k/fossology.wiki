@@ -20,3 +20,29 @@ The project focuses on the development of an Agent (Spasht) using several steps.
 * Creation of Agent Spasht.
 * Database For Agent Spasht.
 * Displaying the Copyright and License information.
+
+### Selection of required Revision in Clearly Defined
+Clearly Defined contains detailed data about different versions of the same tools. According to the Swagger API, we need to get the definition that can help us in selecting the desired revision over which our agent can work. The Swagger API is triggered by guzzle http request. This trigger to definition endpoint at clearly defined give us the list of definition for the tool that is being searched by the user. We Achieve our milestone by providing the search box for the tool to search.
+
+` $client = new Client([
+        // Base URI is used with relative requests
+        'base_uri' => 'https://api.clearlydefined.io/',
+        ]);
+
+      $res = $client->request('GET','definitions',[
+          'query' => ['pattern' => $patternName]
+        ]);
+      
+        $vars['body'] = "error";
+
+      if($res->getStatusCode()==200)
+      {
+         $body = json_decode($res->getBody()->getContents());
+
+         if(sizeof($body) == 0)
+         {
+          $body[0] = "No Match Found";
+         }
+
+         $vars['body'] = $body;
+      }`
