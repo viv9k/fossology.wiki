@@ -10,4 +10,4 @@ Fossology is added with different to perform these operations, like NOMOS, NINKA
 ***
 The project focuses on the development of an Agent (Spasht) using several steps. The working and development of Agent Spasht are divided into four major steps.
 
-![major steps](https://drive.google.com/file/d/1ifNHrMVgEreinHhSakSfaCkQF5ulKjoD/view?usp=sharing)
+![major steps](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/s1.png)
