@@ -28,12 +28,11 @@ Clearly Defined contains detailed data about different versions of the same tool
         // Base URI is used with relative requests
         'base_uri' => 'https://api.clearlydefined.io/',
         ]);
-
       $res = $client->request('GET','definitions',[
           'query' => ['pattern' => $patternName]
-        ]);
+        ]);`
       
-        $vars['body'] = "error";
+        `$vars['body'] = "error";
 
       if($res->getStatusCode()==200)
       {
