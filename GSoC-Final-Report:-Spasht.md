@@ -45,3 +45,7 @@ Clearly Defined contains detailed data about different versions of the same tool
 
          $vars['body'] = $body;
       }`
+
+The revision selected by user needs to be updated into the spasht definitions table. Which then be passed to the Agent spasht to look for harvest endpoint for the revision.
+
+Agent spasht db schema:
