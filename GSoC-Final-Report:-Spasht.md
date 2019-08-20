@@ -22,7 +22,7 @@ The project focuses on the development of an Agent (Spasht) using several steps.
 * Displaying the Copyright and License information.
 
 ### Selection of required Revision in Clearly Defined
-Clearly Defined contains detailed data about different versions of the same tools. According to the Swagger API, we need to get the definition that can help us in selecting the desired revision over which our agent can work. The Swagger API is triggered by guzzle http request. This trigger to definition endpoint at clearly defined give us the list of definition for the tool that is being searched by the user. We Achieve our milestone by providing the search box for the tool to search.
+Clearly Defined contains detailed data about different versions of the same tools. According to the Swagger API, we need to get the definition that can help us in selecting the desired revision over which our agent can work. The Swagger API is triggered by the guzzle HTTP request. This trigger to definition endpoint at clearly defined give us the list of definition for the tool that is being searched by the user. We Achieve our milestone by providing the search box for the tool to search.
 
 ` $client = new Client([
         // Base URI is used with relative requests
@@ -56,3 +56,19 @@ The revision selected by user needs to be updated into the spasht definitions ta
     `"spasht_upload_fk_idx" btree (upload_fk)`
 #### Foreign-key constraints:
     `"spasht_upload_fk_fkey" FOREIGN KEY (upload_fk) REFERENCES upload(upload_pk) ON DELETE CASCADE`
+### Creation of Agent Spasht
+The Agent follows a specific path to complete it's work. It major work is to fetch harvest data of the revision stored in spasht db and then qurey through it, and hence store it into another db.
+#### It performs the following function to achieve this milestone: 
+1. Generating the Endpoint URL.
+2. Qurey throught the json data.
+3. Store the data into license and Copyright_Spasht db.
+
+#### 1. Generating the URL endpoint:
+##### /** Guzzle/http Guzzle Client that connect with ClearlyDefined API */:
+`$client = new Client([`
+`// Base URI is used with relative requests`
+`'base_uri' => 'https://api.clearlydefined.io/',`
+`]);`
+##### // uri to harvest section in the api:
+`$uri = 'harvest/'.$type."/".$provider."/".$namespace."/".$name."/".$revision."/".$tool;`
+`$res = $client->request('GET',$uri,[]);`
