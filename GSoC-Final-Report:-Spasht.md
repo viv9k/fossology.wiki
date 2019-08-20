@@ -60,7 +60,7 @@ The revision selected by user needs to be updated into the spasht definitions ta
 The Agent follows a specific path to complete it's work. It major work is to fetch harvest data of the revision stored in spasht db and then qurey through it, and hence store it into another db.
 #### It performs the following function to achieve this milestone: 
 1. Generating the Endpoint URL.
-2. Qurey throught the json data.
+2. Qurey through the JSON response.
 3. Store the data into license and Copyright_Spasht db.
 
 #### 1. Generating the URL endpoint:
@@ -72,3 +72,9 @@ The Agent follows a specific path to complete it's work. It major work is to fet
 ##### // uri to harvest section in the api:
 `$uri = 'harvest/'.$type."/".$provider."/".$namespace."/".$name."/".$revision."/".$tool;`
 `$res = $client->request('GET',$uri,[]);`
+
+#### 2. Query through the JSON response:
+The JSON response received from endpoint carries a bunch of data fro different tools. There might also be a possibility of getting the response from a different version of the same tool. Thus we need to query through to the latest version of the tool (ScanCode). The harvest data of each file is clubbed to contain details about each key file.
+Major details required by Agent Spasht are **hashes, license and attribution**. These points contain data in ARRAY or Maps structure.
+
+Thus we need to query through them to get the desired result.
