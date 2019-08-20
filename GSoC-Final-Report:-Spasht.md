@@ -54,5 +54,5 @@ The revision selected by user needs to be updated into the spasht definitions ta
 #### Indexes:
     `"spasht_upload_fk_ukey" UNIQUE CONSTRAINT, btree (upload_fk)`
     `"spasht_upload_fk_idx" btree (upload_fk)`
-####Foreign-key constraints:
+#### Foreign-key constraints:
     `"spasht_upload_fk_fkey" FOREIGN KEY (upload_fk) REFERENCES upload(upload_pk) ON DELETE CASCADE`
