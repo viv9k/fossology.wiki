@@ -49,3 +49,10 @@ Clearly Defined contains detailed data about different versions of the same tool
 The revision selected by user needs to be updated into the spasht definitions table. Which then be passed to the Agent spasht to look for harvest endpoint for the revision.
 
 Agent spasht db schema:
+                                 Table "public.spasht"
+![spasht db schema](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/spasht%20db%20schema.png)
+Indexes:
+    "spasht_upload_fk_ukey" UNIQUE CONSTRAINT, btree (upload_fk)
+    "spasht_upload_fk_idx" btree (upload_fk)
+Foreign-key constraints:
+    "spasht_upload_fk_fkey" FOREIGN KEY (upload_fk) REFERENCES upload(upload_pk) ON DELETE CASCADE
