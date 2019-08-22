@@ -109,5 +109,6 @@ Thus we need to query through them to get the desired result.
 ```
 
 #### 3. Store the data into License and Copyright_Spasht DB:
-We are picking License and Attributions from the Clearly Defined endpoint and now we need to store it into the particular database tables. For License Fossology contains a prebuilt model to display licenses information recorded from the different tools like nomos etc. And these Licenses from different agents are distinguished by a small key as: 
+We are picking License and Attributions from the Clearly Defined endpoint and now we need to store it into the particular database tables. For License Fossology contains a prebuilt model to display licenses information recorded from the different tools like nomos etc. And these Licenses from different agents are distinguished by a small key as:
+##### License Tags
 ![license tags](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/License_tags.PNG)
