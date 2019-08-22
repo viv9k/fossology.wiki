@@ -2,7 +2,7 @@
 ## Integration of [ClearlyDefined](https://clearlydefined.io) in [FOSSOLOGY](https://www.fossology.org/)
 **FOSSology** is an open-source license compliance software system and toolkit. As a toolkit, a user can run license, copyright and export control scans from the command line. Users files can be imported, stored and tracked in FOSSology for compliance workflow experience. License, Copyright, and export scanners are tools available in FOSSology to help with the user's compliance.
 
-Fossology is added with different to perform these operations, like NOMOS, NINKA, COPYRIGHT, DECIDER, UNPACKING etc. These agents are used to act as a bridge between the database, Operations to be performed and UI.
+Fossology is added with different agents to perform these operations, like NOMOS, NINKA, COPYRIGHT, DECIDER, UNPACKING etc. These agents are used to act as a bridge between the database, Operations to be performed and UI.
 
 **Spasht:** _Agent Spasht will be implemented in this project which will help us to fetch data from ClearlyDefined and Store it into FOSSology database._
 
@@ -23,28 +23,28 @@ The project focuses on the development of an Agent (Spasht) using several steps.
 
 ### Selection of required Revision in Clearly Defined
 Clearly Defined contains detailed data about different versions of the same tools. According to the Swagger API, we need to get the definition that can help us in selecting the desired revision over which our agent can work. The Swagger API is triggered by the guzzle HTTP request. This trigger to definition endpoint at clearly defined give us the list of definition for the tool that is being searched by the user. We Achieve our milestone by providing the search box for the tool to search.
-
-` $client = new Client([
-        // Base URI is used with relative requests
-        'base_uri' => 'https://api.clearlydefined.io/',
-        ]);
+#### /** Guzzle/HTTP Guzzle Client that connect with ClearlyDefined API */:
+```php
+$client = new Client([
+// Base URI is used with relative requests
+'base_uri' => 'https://api.clearlydefined.io/',
+]);
+```
+#### Request definition from clearly-defined API
+```php
       $res = $client->request('GET','definitions',[
           'query' => ['pattern' => $patternName]
-        ]);`
-      
-        `$vars['body'] = "error";
-
+        ]);
+```
+#### Check the response status
+```php
       if($res->getStatusCode()==200)
       {
+        // Takes a JSON encoded string and converts it into a PHP variable.
          $body = json_decode($res->getBody()->getContents());
-
-         if(sizeof($body) == 0)
-         {
-          $body[0] = "No Match Found";
-         }
-
-         $vars['body'] = $body;
-      }`
+         -----
+      }
+```
 
 The revision selected by user needs to be updated into the spasht definitions table. Which then be passed to the Agent spasht to look for harvest endpoint for the revision.
 
@@ -52,10 +52,14 @@ The revision selected by user needs to be updated into the spasht definitions ta
 #### Table "public.spasht"
 ![spasht db schema](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/spasht%20db%20schema.png)
 #### Indexes:
-    `"spasht_upload_fk_ukey" UNIQUE CONSTRAINT, btree (upload_fk)`
-    `"spasht_upload_fk_idx" btree (upload_fk)`
+```sql
+"spasht_upload_fk_ukey" UNIQUE CONSTRAINT, btree (upload_fk)`
+"spasht_upload_fk_idx" btree (upload_fk)
+```
 #### Foreign-key constraints:
-    `"spasht_upload_fk_fkey" FOREIGN KEY (upload_fk) REFERENCES upload(upload_pk) ON DELETE CASCADE`
+```sql
+"spasht_upload_fk_fkey" FOREIGN KEY (upload_fk) REFERENCES upload(upload_pk) ON DELETE CASCADE
+```
 ### Creation of Agent Spasht
 The Agent follows a specific path to complete it's work. It major work is to fetch harvest data of the revision stored in spasht db and then qurey through it, and hence store it into another db.
 #### It performs the following function to achieve this milestone: 
@@ -64,17 +68,21 @@ The Agent follows a specific path to complete it's work. It major work is to fet
 3. Store the data into license and Copyright_Spasht db.
 
 #### 1. Generating the URL endpoint:
-##### /** Guzzle/http Guzzle Client that connect with ClearlyDefined API */:
-`$client = new Client([`
-`// Base URI is used with relative requests`
-`'base_uri' => 'https://api.clearlydefined.io/',`
-`]);`
+
+
 ##### // uri to harvest section in the api:
-`$uri = 'harvest/'.$type."/".$provider."/".$namespace."/".$name."/".$revision."/".$tool;`
-`$res = $client->request('GET',$uri,[]);`
+```php
+$uri = 'harvest/'.$type."/".$provider."/".$namespace."/".$name."/".$revision."/".$tool;
+$res = $client->request('GET',$uri,[]);
+```
 
 #### 2. Query through the JSON response:
 The JSON response received from endpoint carries a bunch of data fro different tools. There might also be a possibility of getting the response from a different version of the same tool. Thus we need to query through to the latest version of the tool (ScanCode). The harvest data of each file is clubbed to contain details about each key file.
 Major details required by Agent Spasht are **hashes, license and attribution**. These points contain data in ARRAY or Maps structure.
 
 Thus we need to query through them to get the desired result.
+
+
+```php
+$res = $client->request('GET',$uri,[]);
+```
