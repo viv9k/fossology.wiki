@@ -77,12 +77,37 @@ $res = $client->request('GET',$uri,[]);
 ```
 
 #### 2. Query through the JSON response:
-The JSON response received from endpoint carries a bunch of data fro different tools. There might also be a possibility of getting the response from a different version of the same tool. Thus we need to query through to the latest version of the tool (ScanCode). The harvest data of each file is clubbed to contain details about each key file.
+The JSON response received from endpoint carries a bunch of data from different tools. There might also be a possibility of getting the response from a different version of the same tool. Thus we need to query through to the latest version of the tool (ScanCode) for the agent spasht. The harvest data of each file is clubbed to contain details about each key file.
 Major details required by Agent Spasht are **hashes, license and attribution**. These points contain data in ARRAY or Maps structure.
 
 Thus we need to query through them to get the desired result.
 
-
-```php
-$res = $client->request('GET',$uri,[]);
+#### JSON response format
+```json
+"scancode": {
+    tool Version: {
+      "described": {
+        "releaseDate": string
+      },
+      "licensed": {
+        "declared": string
+      },
+      "files": [
+        {
+          "path": string,
+          "license": string,
+          "attributions": [
+            string
+          ],
+          "hashes": {
+            "sha1": string
+          }
+        },
+        ...]
+      }
+   }
 ```
+
+#### 3. Store the data into License and Copyright_Spasht DB:
+We are picking License and Attributions from the Clearly Defined endpoint and now we need to store it into the particular database tables. For License Fossology contains a prebuilt model to display licenses information recorded from the different tools like nomos etc. And these Licenses from different agents are distinguished by a small key as: 
+![license tags](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/License_tags.PNG)
