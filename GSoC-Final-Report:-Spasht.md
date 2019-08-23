@@ -109,6 +109,59 @@ Thus we need to query through them to get the desired result.
 ```
 
 #### 3. Store the data into License and Copyright_Spasht DB:
-We are picking License and Attributions from the Clearly Defined endpoint and now we need to store it into the particular database tables. For License Fossology contains a prebuilt model to display licenses information recorded from the different tools like nomos etc. And these Licenses from different agents are distinguished by a small key as:
+We are picking License and Attributions from the Clearly Defined endpoint and now we need to store it into the particular database tables. 
+
+#### For License 
+Fossology contains a prebuilt model to display licenses information recorded from the different tools like nomos etc. 
+The License for all the agents is inserted into database table **license_file**. Each license inserted contains information like file id, agent id and licenses.
+
+#### For copyright
+we create a new table in the database named **copyright_spasht** as: 
+
+```db
+                                         Table "public.copyright_spasht"
+          Column           |     Type      | Collation | Nullable |                   Default
+---------------------------+---------------+-----------+----------+----------------------------------------------
+ copyright_spasht_pk       | bigint        |           | not null | nextval('copyright_spasht_pk_seq'::regclass)
+ pfile_fk                  | bigint        |           | not null |
+ description               | text          |           |          |
+ textfinding               | text          |           |          |
+ hash                      | character(64) |           |          |
+ comment                   | text          |           |          |
+ is_enabled                | boolean       |           |          | true
+ clearing_decision_type_fk | bigint        |           | not null |
+ agent_fk                  | bigint        |           | not null |
+```
+
+##### Indexes:
+```db
+    "copyright_spasht_pkey" PRIMARY KEY, btree (copyright_spasht_pk)
+    "copyright_spasht_agent_fk_idx" btree (agent_fk)
+    "copyright_spasht_pfile_fk_index" btree (pfile_fk)
+    "copyright_spasht_pfile_hash_index" btree (hash, pfile_fk)
+``` 
+##### Foreign-key constraints:
+```db
+    "copyright_spasht_agent_fk_fkey" FOREIGN KEY (agent_fk) REFERENCES agent(agent_pk) ON DELETE CASCADE
+    "copyright_spasht_pfile_fk_fkey" FOREIGN KEY (pfile_fk) REFERENCES pfile(pfile_pk) ON DELETE CASCADE
+```
+The above copyright table works exactly same as the [Copyright Agent](http://archive15.fossology.org/projects/fossology/wiki/Copyright) table we push the Agent Spasht Copyright data into this table.
+
+### Database For Agent Spasht.
+Agent Spasht contains two major newly defined table Spasht and Copyright_Spasht, apparently, the Agent Spasht also use one more table license_files.
+All three tables store some specific information which gives a flow to the complete agent.
+
+#### 1. Spasht Table
+This table is the major part to start the agent as it contains the definition for the endpoint we want to look into.
+Clearly Defined contains information about the different revision of the same content, the revision on which agent spasht will perform its operation must be selected, therefore this selected revision is saved into spasht with few other details.
+
+The schema for this table is [shown above](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht/_edit#table-publicspasht).
+
+#### 2. Copyright_spasht Table
+This table contains all the attribution data from clearly defined which is exactly the same as agent copyright table. The schema of the table is
+
+And these Licenses from different agents are distinguished by a small key as:
 ##### License Tags
 ![license tags](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/License_tags.PNG)
+
+For Agent Spasht we update the license tag with new tag **"Sp"** for License identification from Agent Spasht.
