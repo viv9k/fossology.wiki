@@ -158,7 +158,14 @@ Clearly Defined contains information about the different revision of the same co
 The schema for this table is [shown above](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht/_edit#table-publicspasht).
 
 #### 2. Copyright_spasht Table
-This table contains all the attribution data from clearly defined which is exactly the same as agent copyright table. The schema of the table is
+This table contains all the attribution data from clearly defined which is exactly the same as agent copyright table.
+The schema of the table is [shown above](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report:-Spasht#for-copyright)
+
+### Displaying the Copyright and License information.
+To display the results we consider two seperate tables for License and Copyright informations from Agent Spasht.
+
+##### License table
+The Licenses are displayed in the same table
 
 And these Licenses from different agents are distinguished by a small key as:
 ##### License Tags
