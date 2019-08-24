@@ -191,7 +191,7 @@ According to the GSoC proposal, my work is divided into three parts.
 
 ### 1. Developing the UI for Agent Spasht (Prototype)
 I have worked upon the UI for Agent Spasht before my first evaluation period. Since in Clearly Defined we need to select the tool as well as revision to get its information. Therefore I had to make an option to select o search for tools and send an API request to fetch the definitions for the tool and list all the revisions of that tool available in clearly defined.
-TO start with the development we have performed the following tasks:
+To start with the development we have performed the following tasks:
 * Updated the Agent in `src/makefile`
 * Register the Agent menu in `ui-spasht.php`
 ```php
@@ -257,7 +257,7 @@ TO start with the development we have performed the following tasks:
 ### 2. Developing the Backend for Agent Spasht (Prototype)
 I have worked upon the backend for Agent Spasht before my second evaluation period. When Agent Spasht is scheduled it needs to fetch data from the harvest endpoint of the particular revision and store them into.
 
-TO start with the development we have performed the following tasks:
+To start with the development we have performed the following tasks:
 * Update the `www/ui/core-schema.dat` of fossology and to store the results from Clearly Defined.
 * Update the ars for Agent Spasht in `www/ui/core-schema.dat`
 ```sql
@@ -304,4 +304,68 @@ TO start with the development we have performed the following tasks:
 * [#1452](https://github.com/fossology/fossology/pull/1452)
 
 ### 3. Improve the Agent and display the desired Result.
-I have worked on this module before my third evaluation. In this module, we came across the problem for the UI, and we have decided to add few more features like tabs in Agent Spasht to show different sections in Agent Spasht. Therefore the tabs are introduced in the section are Configure, License and Copyright [More Details](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report:-Spasht#copyright-table)
+I have worked on this module before my third evaluation. In this module, we came across the problem for the UI, and we have decided to add few more features like tabs in Agent Spasht to show different sections in Agent Spasht. Therefore the tabs are introduced in the section are Configure, License and Copyright [more details](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report:-Spasht#copyright-table).
+And then I had to introduce a new copyright table in copyright tab to display copyright data from Agent Spasht.
+
+To start with the development we have performed the following tasks:
+* Introduted new tabs template `agent_spasht_ui_tabs.html.twig`.
+* Added `copyright_spasht` table in db.
+```db
+ copyright_spasht_pk | pfile_fk | description |                                                                                                      textfinding                                                                                                      |                               hash                               | comment | is_enabled | clearing_decision_type_fk | agent_fk
+---------------------+----------+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+---------+------------+---------------------------+----------
+                   2 |     6112 |             | No_Copyright_Found                                                                                                                                                                                                    | 7bbb151858a9e2dcbd8465863529e4f622a27682ac2f0b249a37f7bf6a5ceb11 |         | t          |                         0 |       18
+                   3 |     6111 |             | No_Copyright_Found                                                                                                                                                                                                    | 7bbb151858a9e2dcbd8465863529e4f622a27682ac2f0b249a37f7bf6a5ceb11 |         | t          |                         0 |       18
+```
+The list of file continues for the number of copyright found.
+
+* Added tree file list in `ui-spasht.php`
+* Added sticky of tabs to tree file listing.
+```js
+$( function() {
+    var spashtTabCookie = 'stickySpashtTab';
+      $('#spashtTabs').tabs({
+        active: ($.cookie(spashtTabCookie) || 0),
+        activate: function(e, ui){
+          // Get active tab index and update cookie
+          var idString = $(e.currentTarget).attr('id');
+          idString = parseInt(idString.slice(-1)) - 1;
+          $.cookie(spashtTabCookie, idString);
+        }
+      });
+    });
+```
+* Added Ajax to perform following query operation in `copyright_spasht` table.
+1. Select `count` for each `copyright` in `copyright_spasht` in the following item parameter of `file listing`
+2. Make a row for copyright table fetch `count`, `copyright`, `activated` and `selected` coloumns in UI table.
+3. Add `data tables` to make copyright table.
+
+```php
+new JsonResponse(array(
+            'sEcho' => intval($_GET['sEcho']),
+            'aaData' => $aaData,
+            'iTotalRecords' => $iTotalRecords,
+            'iTotalDisplayRecords' => $iTotalDisplayRecords
+        )
+```
+
+* Render each Row from Ajax in the table.
+
+```php
+foreach ($rows as $row)
+      {
+        $aaData [] = $this->fillTableRow($row, $item, $upload, $agent_pk, $type, $listPage, $filter, $activated, $rw);
+      }
+```
+
+**Results:**
+
+**UI**
+![spasht copyright](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/spasht_copyright.PNG)
+
+**Commits:**
+* [#3f08264](https://github.com/vivekaindia/fossology/commit/3f082647439f9e2ef3f8267deab01eb3b5c34b53)
+* [#18a1358](https://github.com/vivekaindia/fossology/commit/18a1358dff70ab10b18fbc7eff41e8b1bf787e4e)
+* [#f5e1c77](https://github.com/vivekaindia/fossology/commit/f5e1c77be58467fb12dca3dc431cafb689120e70)
+
+**Important PR:**
+* [#1453](https://github.com/fossology/fossology/pull/1453)
