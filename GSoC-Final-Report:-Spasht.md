@@ -180,3 +180,70 @@ To display copyright information we update the spasht agent UI with 3 different 
 This copyright table displays informations in tree structure. And the table also contains the upload tree stucture throught which user can query the data easily.
 
 ![Spasht Copyright](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/spasht_copyright.PNG)
+
+***
+
+## WorkFlow:
+According to the GSoC proposal my work is divided in three parts.
+1. Developing the UI for Agent Spasht (Prototype)
+2. Developing the Backend for Agent Spasht (Prototype)
+3. Improve the Agent and display the desired Result.
+
+### 1. Developing the UI for Agent Spasht (Prototype)
+I have worked upon the UI for Agent Spasht before my first evaluation period. Since in Clearly Defined the we need to select the tool as well as revision to get it's information. Therefore I had to make an option to select o search for tools and send an api request to fetch the definitons for the tool and list all the revisions of that tool available in clearly defined.
+TO start with the development we have performed the following tasks:
+* Updated the Agent in `src/makefile`
+* Register the Agent menu in `ui-spasht.php`
+```php
+/**
+   * \brief Customize submenus.
+   */
+  function RegisterMenus()
+  {
+    // For all other menus, permit coming back here.
+    $URI = $this->Name . Traceback_parm_keep(array("show","format","page","upload","item"));
+    $Item = GetParm("item",PARM_INTEGER);
+    $Upload = GetParm("upload",PARM_INTEGER);
+    if (!empty($Item) && !empty($Upload))
+    {
+      if (GetParm("mod",PARM_STRING) == $this->Name)
+      {
+        menu_insert("Browse::Spasht",10);
+        menu_insert("Browse::[BREAK]",100);
+      }
+      else
+      {
+        $text = _("View in ClearlyDefined");
+        menu_insert("Browse::Spasht",10,$URI,$text);
+      }
+    }
+  } // RegisterMenus()
+```
+* Write Makefile for `spasht/Makefile` `spasht/UI/Makefile` spasht/agent/Makefile`
+* Develop the UI template in twig `src/spasht/ui/template/agent_spasht.html.twig`
+* Update the db schema with spasht table to store the selected revision for the particular upload.
+
+**Results:**
+**UI**
+![Spasht Config](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/config%20spasht.PNG)
+
+**Database**
+```db
+ spasht_pk | upload_fk | spasht_name | spasht_namespace |             spasht_revision              | spasht_type | spasht_provider
+-----------+-----------+-------------+------------------+------------------------------------------+-------------+-----------------
+         2 |         2 | fossology   | fossology        | 06b794fd37732e483f82994f7a30fe07f3511c4a | git         | github
+(1 row)
+```
+
+**Commits:** 
+* [#139b5b9](https://github.com/vivekaindia/fossology/commit/139b5b9336a773307560c8dce95dd87861ddcabb)
+* [#04dba57](https://github.com/vivekaindia/fossology/commit/04dba57a694d68dc6b3d6bee66fe651f361af42d)
+
+**Important PR:**
+* [#1450](https://github.com/fossology/fossology/pull/1450)
+
+### 2. Developing the Backend for Agent Spasht (Prototype)
+I have worked upon the backend for Agent Spasht before my second evaluation period. When Agent Spasht is scheduled it needs to fetch data from the harvest endpoint of the particular revision and store them into.
+
+TO start with the development we have performed the following tasks:
+* Update the db schema of fossology and 
