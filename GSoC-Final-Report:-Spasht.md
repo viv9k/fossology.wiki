@@ -158,11 +158,11 @@ Clearly Defined contains information about the different revision of the same co
 The schema for this table is [shown above](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht/_edit#table-publicspasht).
 
 #### 2. Copyright_spasht Table
-This table contains all the attribution data from clearly defined which is exactly the same as agent copyright table.
+This table contains all the attribution data from clearly defined which is the same as agent copyright table.
 The schema of the table is [shown above](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report:-Spasht#for-copyright)
 
-### Displaying the Copyright and License information.
-To display the results we consider two seperate tables for License and Copyright informations from Agent Spasht.
+### Displaying Copyright and License information.
+To display the results we consider two separate tables for License and Copyright information from Agent Spasht.
 
 ##### License table
 The Licenses are displayed in the same table with other agents license and these Licenses from different agents are distinguished by a small key as:
@@ -177,20 +177,20 @@ To display copyright information we update the spasht agent UI with 3 different 
 2. Licenses      - Holds the new License table for Agent Spasht (WIP)
 3. Copyright     - Holds the Copyright table for Agent Spasht.
 
-This copyright table displays informations in tree structure. And the table also contains the upload tree stucture throught which user can query the data easily.
+This copyright table displays information in the tree structure. And the table also contains the upload tree structure through which the user can query the data easily.
 
 ![Spasht Copyright](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/spasht_copyright.PNG)
 
 ***
 
 ## WorkFlow:
-According to the GSoC proposal my work is divided in three parts.
+According to the GSoC proposal, my work is divided into three parts.
 1. Developing the UI for Agent Spasht (Prototype)
 2. Developing the Backend for Agent Spasht (Prototype)
 3. Improve the Agent and display the desired Result.
 
 ### 1. Developing the UI for Agent Spasht (Prototype)
-I have worked upon the UI for Agent Spasht before my first evaluation period. Since in Clearly Defined the we need to select the tool as well as revision to get it's information. Therefore I had to make an option to select o search for tools and send an api request to fetch the definitons for the tool and list all the revisions of that tool available in clearly defined.
+I have worked upon the UI for Agent Spasht before my first evaluation period. Since in Clearly Defined we need to select the tool as well as revision to get its information. Therefore I had to make an option to select o search for tools and send an API request to fetch the definitions for the tool and list all the revisions of that tool available in clearly defined.
 TO start with the development we have performed the following tasks:
 * Updated the Agent in `src/makefile`
 * Register the Agent menu in `ui-spasht.php`
@@ -303,5 +303,5 @@ TO start with the development we have performed the following tasks:
 **Important PR:**
 * [#1452](https://github.com/fossology/fossology/pull/1452)
 
-### 2. Improve the Agent and display the desired Result.
-
+### 3. Improve the Agent and display the desired Result.
+I have worked on this module before my third evaluation. In this module, we came across the problem for the UI, and we have decided to add few more features like tabs in Agent Spasht to show different sections in Agent Spasht. Therefore the tabs are introduced in the section are Configure, License and Copyright 
