@@ -165,10 +165,18 @@ The schema of the table is [shown above](https://github.com/vivekaindia/fossolog
 To display the results we consider two seperate tables for License and Copyright informations from Agent Spasht.
 
 ##### License table
-The Licenses are displayed in the same table
-
-And these Licenses from different agents are distinguished by a small key as:
+The Licenses are displayed in the same table with other agents license and these Licenses from different agents are distinguished by a small key as:
 ##### License Tags
 ![license tags](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/License_tags.PNG)
 
 For Agent Spasht we update the license tag with new tag **"Sp"** for License identification from Agent Spasht.
+
+##### Copyright Table
+To display copyright information we update the spasht agent UI with 3 different tabs.
+1. Configuration - Holds the definition search section for Agen Spasht.
+2. Licenses      - Holds the new License table for Agent Spasht (WIP)
+3. Copyright     - Holds the Copyright table for Agent Spasht.
+
+This copyright table displays informations in tree structure. And the table also contains the upload tree stucture throught which user can query the data easily.
+
+![Spasht Copyright](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/spasht_copyright.PNG)
