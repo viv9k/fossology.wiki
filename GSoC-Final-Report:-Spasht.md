@@ -369,3 +369,22 @@ foreach ($rows as $row)
 
 **Important PR:**
 * [#1453](https://github.com/fossology/fossology/pull/1453)
+
+***
+
+## Views
+
+### Add Spasht Agent
+
+![schedule agent spasht](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/spasht%20analysis.PNG)
+
+#### Agent spasht jobs
+
+![spasht jobs](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/jobs.PNG)
+
+## Additional Contribution
+Apart from above deliverables I have also contributed in other Ui bug fixing.
+
+**Commit:** [#fixed issue](https://github.com/vivekaindia/fossology/commit/ad9c6d7bcaedaa992f4e2b9b1da10c781094e493)
+
+**PR:**     [#1347](https://github.com/fossology/fossology/pull/1357)
