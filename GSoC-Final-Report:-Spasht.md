@@ -304,4 +304,4 @@ TO start with the development we have performed the following tasks:
 * [#1452](https://github.com/fossology/fossology/pull/1452)
 
 ### 3. Improve the Agent and display the desired Result.
-I have worked on this module before my third evaluation. In this module, we came across the problem for the UI, and we have decided to add few more features like tabs in Agent Spasht to show different sections in Agent Spasht. Therefore the tabs are introduced in the section are Configure, License and Copyright 
+I have worked on this module before my third evaluation. In this module, we came across the problem for the UI, and we have decided to add few more features like tabs in Agent Spasht to show different sections in Agent Spasht. Therefore the tabs are introduced in the section are Configure, License and Copyright [More Details](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report:-Spasht#copyright-table)
