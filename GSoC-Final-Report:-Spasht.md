@@ -383,8 +383,17 @@ foreach ($rows as $row)
 ![spasht jobs](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/jobs.PNG)
 
 ## Additional Contribution
-Apart from above deliverables I have also contributed in other Ui bug fixing.
+Apart from above deliverables I have also contributed in other Ui issue.
 
 **Commit:** [#fixed issue](https://github.com/vivekaindia/fossology/commit/ad9c6d7bcaedaa992f4e2b9b1da10c781094e493)
 
 **PR:**     [#1347](https://github.com/fossology/fossology/pull/1357)
+
+## Conclusion
+
+Tasks Accomplished:
+| Task | Planned | Completed |
+| ---- | ------- | --------- |
+| Making Search box for definitions  | yes  | yes |
+| Access the definitions endpoint | yes  | yes |
+| List the definitions | yes | yes |
