@@ -221,11 +221,18 @@ TO start with the development we have performed the following tasks:
 ```
 * Write Makefile for `spasht/Makefile` `spasht/UI/Makefile` spasht/agent/Makefile`
 * Develop the UI template in twig `src/spasht/ui/template/agent_spasht.html.twig`
-* Update the db schema with spasht table to store the selected revision for the particular upload.
+* Update the `www/ui/core-schema.dat` for spasht table to store the selected revision for the particular upload.
+* Update the UI with Advance search feature with new `template` and a checkbox to `render the template`.
+* Added section for show details in the search definitions list to learn more details before selecting the revision for agent spasht.
 
 **Results:**
+
 **UI**
 ![Spasht Config](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/config%20spasht.PNG)
+
+***
+
+![spasht show details config](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/spasht%20show%20details%20config.PNG)
 
 **Database**
 ```db
@@ -238,12 +245,63 @@ TO start with the development we have performed the following tasks:
 **Commits:** 
 * [#139b5b9](https://github.com/vivekaindia/fossology/commit/139b5b9336a773307560c8dce95dd87861ddcabb)
 * [#04dba57](https://github.com/vivekaindia/fossology/commit/04dba57a694d68dc6b3d6bee66fe651f361af42d)
+* [#8e94dc7](https://github.com/vivekaindia/fossology/commit/8e94dc7a85e71d440ee6980287cc516cdf306410)
+* [#4dddb6e](https://github.com/vivekaindia/fossology/commit/4dddb6e1839217c7709c43dfac3736dbf72d)
+* [0346bac](https://github.com/vivekaindia/fossology/commit/0346bace4c80c0c9e880a86d499ad2e4ae26b81f)
 
 **Important PR:**
 * [#1450](https://github.com/fossology/fossology/pull/1450)
+* [#1448](https://github.com/fossology/fossology/pull/1448)
+* [#1451](https://github.com/fossology/fossology/pull/1451)
 
 ### 2. Developing the Backend for Agent Spasht (Prototype)
 I have worked upon the backend for Agent Spasht before my second evaluation period. When Agent Spasht is scheduled it needs to fetch data from the harvest endpoint of the particular revision and store them into.
 
 TO start with the development we have performed the following tasks:
-* Update the db schema of fossology and 
+* Update the `www/ui/core-schema.dat` of fossology and to store the results from Clearly Defined.
+* Update the ars for Agent Spasht in `www/ui/core-schema.dat`
+```sql
+  $Schema["INHERITS"]["spasht_ars"] = "ars_master";
+```
+* Generate the `SpashtAgent.php` file to start working with the agent.
+* Get the parameters from the `spasht table` and then generate the required URL.
+* Make the `GUZZLE HTTP` request to the endpoint.
+* Seperae the required JSON reponse and get the license and attribution data.
+* Update the License data to `license_file` table with agent id.
+* Update `www/ui/async/AjaxExplorer.php` `www/ui/async/AjaxFileBrowser.php` `www/ui/template/browse_file.js.twig` `www/ui/template/file-browse.js.twig` `www/ui/template/ui-browse-license_file-list.js.twig` `www/ui/ui-browse-license.php` `www/ui/ui-license-list-files.php` with new license identifier named `Sp` for Agent spasht.
+
+**Results:**
+
+**UI**
+![License ui 1](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/license%20ui.PNG)
+***
+![license ui 2](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/license%20ui2.PNG)
+***
+![license ui 3](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/license%20ui3.PNG)
+
+**Database**
+```db
+ fl_pk | rf_fk | agent_fk | rf_match_pct |           rf_timestamp           | pfile_fk | server_fk | fl_ref_start_byte | fl_ref_end_byte | fl_start_byte | fl_end_byte
+-------+-------+----------+--------------+----------------------------------+----------+-----------+-------------------+-----------------+---------------+-------------
+  6023 |   317 |       18 |              | 2019-07-26 19:07:37.751582+05:30 |     6094 |         1 |                   |                 |               |
+  6024 |   317 |       18 |              | 2019-07-26 19:07:37.762639+05:30 |     6052 |         1 |                   |                 |               |
+  6025 |   348 |       18 |              | 2019-07-26 19:07:37.764219+05:30 |     6052 |         1 |                   |                 |               |
+  6026 |   317 |       18 |              | 2019-07-26 19:07:37.767112+05:30 |     6047 |         1 |                   |                 |               |
+  6027 |   348 |       18 |              | 2019-07-26 19:07:37.768514+05:30 |     6047 |         1 |                   |                 |               |
+  6028 |   311 |       18 |              | 2019-07-26 19:07:37.769613+05:30 |     6047 |         1 |                   |                 |               |
+  6029 |   311 |       18 |              | 2019-07-26 19:07:37.770698+05:30 |     6047 |         1 |                   |                 |               |
+  6030 |     3 |       18 |              | 2019-07-26 19:07:37.771705+05:30 |     6047 |         1 |                   |                 |               |
+  6031 |   317 |       18 |              | 2019-07-26 19:07:37.773167+05:30 |     5996 |         1 |                   |                 |               |
+  6032 |   348 |       18 |              | 2019-07-26 19:07:37.774559+05:30 |     5996 |         1 |                   |                 |               |
+```
+**The List goes for all the files in revision**
+
+**Commits:**
+* [#223730e](https://github.com/vivekaindia/fossology/commit/223730e370c713c31e9959d3c6a0462b8e70e0d3)
+* [#c9b4d7f](https://github.com/vivekaindia/fossology/commit/c9b4d7f8e608d69f41cde7920d9f309e38ce52ff)
+
+**Important PR:**
+* [#1452](https://github.com/fossology/fossology/pull/1452)
+
+### 2. Improve the Agent and display the desired Result.
+
