@@ -22,8 +22,8 @@
 * [Copyright_spasht Table](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Agent-Spasht#2-copyright_spasht-table)
 
 **5.** [Displaying Copyright and License information](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#displaying-copyright-and-license-information)
-* [License table](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#license-table)
-* [Copyright Table](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#copyright-table)
+* [License table](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Agent-Spasht#license-table)
+* [Copyright Table](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Agent-Spasht#copyright-table)
 
 **6.** [WorkFlow](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Agent-Spasht#workflow)
 * [Developing the UI for Agent Spasht (Prototype)](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Agent-Spasht#1-developing-the-ui-for-agent-spasht-prototype)
