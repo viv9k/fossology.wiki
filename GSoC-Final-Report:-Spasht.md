@@ -2,32 +2,38 @@
 
 ### Table of Content:
 1. [Integration of ClearlyDefined in Fossology](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#integration-of-clearlydefined-in-fossology)
-1.1. [Basic Details](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#basic-details)
-1.2. [Procedure](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#according-to-the-above-steps-the-workflow-is-categorised-into-four-step-as)
+* [Basic Details](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#basic-details)
+* [Procedure](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#according-to-the-above-steps-the-workflow-is-categorised-into-four-step-as)
 2. [Selection of required Revision in Clearly Defined](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#selection-of-required-revision-in-clearly-defined)
-2.1. [Guzzle/HTTP Guzzle Client that connect with ClearlyDefined API](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#-guzzlehttp-guzzle-client-that-connect-with-clearlydefined-api-)
-2.2. [Request definition from clearly-defined API](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#request-definition-from-clearly-defined-api)
-2.3. [Check the response status](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#check-the-response-status)
-2.4. [Agent spasht db schema](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#agent-spasht-db-schema)
+* [Guzzle/HTTP Guzzle Client that connect with ClearlyDefined API](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#-guzzlehttp-guzzle-client-that-connect-with-clearlydefined-api-)
+* [Request definition from clearly-defined API](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#request-definition-from-clearly-defined-api)
+* [Check the response status](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#check-the-response-status)
+* [Agent spasht db schema](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#agent-spasht-db-schema)
 3. [Creation of Agent Spasht](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#creation-of-agent-spasht)
-3.1. [Generating the URL endpoint](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#1-generating-the-url-endpoint)
-3.2. [Query through the JSON response](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#2-query-through-the-json-response)
-3.3. [Store the data into License and Copyright_Spasht DB](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#3-store-the-data-into-license-and-copyright_spasht-db)
+* [Generating the URL endpoint](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#1-generating-the-url-endpoint)
+* [Query through the JSON response](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#2-query-through-the-json-response)
+* [Store the data into License and Copyright_Spasht DB](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#3-store-the-data-into-license-and-copyright_spasht-db)
 4. [Database For Agent Spasht](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#database-for-agent-spasht)
-4.1. [Spasht Table](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#1-spasht-table)
-4.2. [Copyright_spasht Table](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#2-copyright_spasht-table)
+* [Spasht Table](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#1-spasht-table)
+* [Copyright_spasht Table](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#2-copyright_spasht-table)
 5. [Displaying Copyright and License information](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#displaying-copyright-and-license-information)
-5.1. [License table](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#license-table)
-5.2. [Copyright Table](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#copyright-table)
+* [License table](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#license-table)
+* [Copyright Table](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#copyright-table)
 6. [WorkFlow](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#workflow)
-6.1. [Developing the UI for Agent Spasht (Prototype)](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#1-developing-the-ui-for-agent-spasht-prototype)
-6.2. [Developing the Backend for Agent Spasht (Prototype)](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#2-developing-the-backend-for-agent-spasht-prototype)
-6.3. [Improve the Agent and display the desired Result](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#3-improve-the-agent-and-display-the-desired-result)
+* [Developing the UI for Agent Spasht (Prototype)](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#1-developing-the-ui-for-agent-spasht-prototype)
+* [Developing the Backend for Agent Spasht (Prototype)](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#2-developing-the-backend-for-agent-spasht-prototype)
+* [Improve the Agent and display the desired Result](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#3-improve-the-agent-and-display-the-desired-result)
+
 7. [Views](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#views)
+
 8. [Additional Contribution](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#additional-contribution)
+
 9. [Conclusion](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#conclusion)
+
 10. [Future Work](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#future-work)
+
 11. [What did I learn from Google Summer Of Code](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#what-did-i-learn-from-google-summer-of-code)
+
 12. [Connections through Google Summer of Code](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#connections-through-google-summer-of-code)
 
 ***
@@ -136,7 +142,7 @@ Thus we need to query through them to get the desired result.
             "sha1": "string"
           }
         },
-        ...]
+        "..."]
       }
    }
 ```
@@ -411,7 +417,7 @@ foreach ($rows as $row)
 
 ![schedule agent spasht](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/spasht%20analysis.PNG)
 
-#### Agent spasht jobs
+### Agent spasht jobs
 
 ![spasht jobs](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/jobs.PNG)
 
