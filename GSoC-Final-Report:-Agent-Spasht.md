@@ -2,7 +2,7 @@
 <details>
 <summary>Table of content</summary>
 
-**1.** [Integration of ClearlyDefined in Fossology](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report:-Agent-Spasht#integration-of-clearlydefined-in-fossology)
+**1.** [Integration of ClearlyDefined in Fossology](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Agent-Spasht#integration-of-clearlydefined-in-fossology)
 * [Basic Details](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Agent-Spasht#basic-details)
 * [Procedure](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Agent-Spasht#according-to-the-above-steps-the-workflow-is-categorised-into-four-step-as)
 
