@@ -1,6 +1,7 @@
 # GSoC Final Report: Spasht
+<details>
+<summary>Table of Content</summary>
 
-### Table of Content:
 **1.** [Integration of ClearlyDefined in Fossology](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#integration-of-clearlydefined-in-fossology)
 * [Basic Details](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#basic-details)
 * [Procedure](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#according-to-the-above-steps-the-workflow-is-categorised-into-four-step-as)
@@ -40,6 +41,7 @@
 **11.** [What did I learn from Google Summer Of Code](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#what-did-i-learn-from-google-summer-of-code)
 
 **12.** [Connections through Google Summer of Code](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Spasht#connections-through-google-summer-of-code)
+</details>
 
 ***
 
