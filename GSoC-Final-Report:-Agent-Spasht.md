@@ -201,11 +201,11 @@ All three tables store some specific information which gives a flow to the compl
 This table is the major part to start the agent as it contains the definition for the endpoint we want to look into.
 Clearly Defined contains information about the different revision of the same content, the revision on which agent spasht will perform its operation must be selected, therefore this selected revision is saved into spasht with few other details.
 
-The schema for this table is [shown above](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Agent-Spasht/_edit#table-publicspasht).
+The schema for this table is [shown above](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Agent-Spasht#table-publicspasht).
 
 #### 2. Copyright_spasht Table
 This table contains all the attribution data from clearly defined which is the same as agent copyright table.
-The schema of the table is [shown above](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report:-Agent-Spasht#for-copyright)
+The schema of the table is [shown above](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report%3A-Agent-Spasht#for-copyright)
 
 ### Displaying Copyright and License information.
 To display the results we consider two separate tables for License and Copyright information from Agent Spasht.
