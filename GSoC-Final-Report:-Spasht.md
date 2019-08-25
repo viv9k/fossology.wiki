@@ -304,12 +304,12 @@ To start with the development we have performed the following tasks:
 * [#1452](https://github.com/fossology/fossology/pull/1452)
 
 ### 3. Improve the Agent and display the desired Result.
-I have worked on this module before my third evaluation. In this module, we came across the problem for the UI, and we have decided to add few more features like tabs in Agent Spasht to show different sections in Agent Spasht. Therefore the tabs are introduced in the section are Configure, License and Copyright [more details](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report:-Spasht#copyright-table).
+I have worked on this module before my third evaluation. In this module, we came across the problem for the UI, and we have decided to add a few more features like tabs in Agent Spasht to show different sections in Agent Spasht. Therefore the tabs are introduced in the section are Configure, License and Copyright [more details](https://github.com/vivekaindia/fossology/wiki/GSoC-Final-Report:-Spasht#copyright-table).
 And then I had to introduce a new copyright table in copyright tab to display copyright data from Agent Spasht.
 
 To start with the development we have performed the following tasks:
-* Introduted new tabs template `agent_spasht_ui_tabs.html.twig`.
-* Added `copyright_spasht` table in db.
+* Introduced new tabs template `agent_spasht_ui_tabs.html.twig`.
+* Added `copyright_spasht` table in DB.
 ```db
  copyright_spasht_pk | pfile_fk | description |                                                                                                      textfinding                                                                                                      |                               hash                               | comment | is_enabled | clearing_decision_type_fk | agent_fk
 ---------------------+----------+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------+---------+------------+---------------------------+----------
@@ -383,7 +383,7 @@ foreach ($rows as $row)
 ![spasht jobs](https://github.com/vivekaindia/GSoC-final-report-content/blob/master/jobs.PNG)
 
 ## Additional Contribution
-Apart from above deliverables I have also contributed in other Ui issue.
+Apart from the above deliverables I have also contributed to other UI issues.
 
 **Commit:** [#fixed issue](https://github.com/vivekaindia/fossology/commit/ad9c6d7bcaedaa992f4e2b9b1da10c781094e493)
 
@@ -392,8 +392,40 @@ Apart from above deliverables I have also contributed in other Ui issue.
 ## Conclusion
 
 Tasks Accomplished:
-| Task | Planned | Completed |
-| ---- | ------- | --------- |
-| Making Search box for definitions  | yes  | yes |
-| Access the definitions endpoint | yes  | yes |
-| List the definitions | yes | yes |
+
+| Task                                       | Planned  | Completed  |
+| -----------------------------------------: | -------: | ---------: |
+| Making Search box for definitions          | yes      | yes        |
+| Access the definitions endpoint            | yes      | yes        |
+| List the definitions                       | yes      | yes        |
+| Show more details about definitions        | yes      | yes        |
+| Store definition in table                  | yes      | yes        |
+| Schedule agent to get harvest response     | yes      | yes        |
+| Separate license and reform them           | no       | yes        |
+| Store license in license_file table        | yes      | yes        |
+| Add spasht identifier "Sp" to license table | yes      | yes        |
+| Add Tabs to Spasht UI                      | no       | yes        |
+| Add File Listing tree                      | yes      | yes        |
+| Make Copyright table in Spasht UI          | yes      | yes        |
+| Update copyright spasht DB table           | yes      | yes        |
+| Update table to display copyrights         | yes      | yes        |
+
+## Future Work
+Under the GSoC period, I have made the Agent Spasht which get the data from clearly-defined from specific tool `ScanCode` But clearly-defined has a collection of data available from different tools. We can extend the project to set an option for tool section in Agent Spasht.
+Clearly Defined also have curation data available for few OSS, We can also extend the project to contribute back to Clearly Defined with Curation data. And automating the process of curation data in clearly defined will be much helpful.
+
+## What did I learn from Google Summer Of Code 
+GSoC was a great exposure of technology and Open Source community to me. My mentors are cool and vibrant in sharing knowledge, they have not only taught me about the project but also about other Open Source Community. 
+
+**List of things learned from the project:**
+* Learned the working of multiplier architecture.
+* Learned the use of Git.
+* Learned using terminals.
+* Understood the working of fossology.
+* Learned PHP, Twig and Jquery.
+* Learned Using PostgreSQL.
+* Understood the Use of GUZZLE.
+* Got an experience of how to work with API's.
+
+## Connections through Google Summer of Code
+GSoC was also a great opportunity for me to connect with other developers and other Open Source Community. During Fossology project I have got the chance to make the connection with Clearly Defined Open Source Community and Community bridge A place for Open Source Community.
