@@ -44,24 +44,3 @@ When the user uploads the license file to the FOSSology it sends the upload file
 It will be a good learning experience during the project and I will give my best to submit the project before the buffer time and complete all the modules as required but since this project needs to be tested repeatedly with different approaches and any bug or errors found needs to be solved under the given time period, I will work hard to keep the project against the clock.
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------
-
-## GSoC'19 ON-GOING TIMELINE:
-
-#### May 6 - May 18:
-* Community Bonding.
-* Understanding the Fossology Code.
-* Started working on issue #1347 - Resize upload to reuse window.
-#### May 19 - May 27:
-* Solved an issue #1347 - UI Improvement.
-* Closed issue @ #1357.
-#### May 28 - June 10:
-* Setting up Development Environment.
-#### June 11 - June 18:
-* Getting started with Coding.
-* Registered Spasht Agent into micro menu.
-#### June 19 - June 22:
-* Integration with ClearlyDefined API.
-* Fetching Definitions from API.
-* Updated Spasht Page to display the Definitions found.
-#### June 23 - June 24:
-* Storing the Definitions into Fossology Database.
