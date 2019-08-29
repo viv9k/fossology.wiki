@@ -191,7 +191,7 @@ we create a new table in the database named **copyright_spasht** as:
     "copyright_spasht_agent_fk_fkey" FOREIGN KEY (agent_fk) REFERENCES agent(agent_pk) ON DELETE CASCADE
     "copyright_spasht_pfile_fk_fkey" FOREIGN KEY (pfile_fk) REFERENCES pfile(pfile_pk) ON DELETE CASCADE
 ```
-The above copyright table works exactly same as the [Copyright Agent](http://archive15.fossology.org/projects/fossology/wiki/Copyright) table we push the Agent Spasht Copyright data into this table.
+The above copyright table works exactly same as the [Copyright Agent](https://github.com/fossology/fossology/wiki/Copyright) table we push the Agent Spasht Copyright data into this table.
 
 ### Database For Agent Spasht.
 Agent Spasht contains two major newly defined table Spasht and Copyright_Spasht, apparently, the Agent Spasht also use one more table license_files.
