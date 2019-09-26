@@ -1,5 +1,3 @@
-# POST-GSoC: AGENT SPASHT
-
 ## Required Updates:
 * Add spasht search in upload files.
 * Remove bootstrap.
