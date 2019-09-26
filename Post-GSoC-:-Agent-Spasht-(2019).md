@@ -9,7 +9,7 @@
 * Add option to select from available tools like scancode, license etc.
 * Refine code.
 
-## Timeline
+## Proposed Timeline
 
 #### 28 September - 14 October
 * Understanding "Upload Files"
